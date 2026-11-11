@@ -52,6 +52,7 @@ public class Barista {
     private final Object brewLock = new Object();
     private final Gson gson = new Gson();
 
+    // Starts the server on port 8080, or on the port given as the first argument
     public static void main(String[] args) { throw new UnsupportedOperationException("removed"); }
 
     // Prints the state of the cafe to the server terminal. Called after every
@@ -105,6 +106,7 @@ public class Barista {
         // brewing threads send delivery messages while this thread may be replying.
         synchronized void send(String json) { throw new UnsupportedOperationException("removed"); }
 
+        // Looks after one customer from the moment they connect until they leave
         public void run() { throw new UnsupportedOperationException("removed"); }
 
         // First thing the customer does is tell us their name. Names have to be
@@ -128,6 +130,7 @@ public class Barista {
         // still brewing for them get sorted out when they finish (see brewItem).
         private void handleExit() { throw new UnsupportedOperationException("removed"); }
 
+        // Closes the streams and the socket for this customer
         private void cleanUpResources() { throw new UnsupportedOperationException("removed"); }
     }
 

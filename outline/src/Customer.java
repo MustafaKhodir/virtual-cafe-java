@@ -20,10 +20,10 @@ import java.util.regex.Pattern;
 // like against one Barista.
 //
 // It connects over TCP, gives its name, then turns whatever you type into JSON
-// for the server:
-//   order 2 teas and 1 coffee   -> {"type":"order","tea":2,"coffee":1}
-//   order status                -> {"type":"status"}
-//   exit                        -> {"type":"exit"}
+// for the server. For example:
+//   order 2 teas and 1 coffee   is sent as {"type":"order","tea":2,"coffee":1}
+//   order status                is sent as {"type":"status"}
+//   exit                        is sent as {"type":"exit"}
 // A second thread listens to the server the whole time, so the "order delivered"
 // message turns up on its own without you having to ask for it.
 public class Customer {
@@ -36,6 +36,8 @@ public class Customer {
 
     public Customer(String serverAddress, int serverPort) { throw new UnsupportedOperationException("removed"); }
 
+    // Opens the TCP connection, waiting up to 5 seconds. Quits if the server
+    // cannot be reached.
     private void connectToServer(String serverAddress, int serverPort) { throw new UnsupportedOperationException("removed"); }
 
     // Starts the listening thread, then reads commands from the keyboard until
@@ -50,8 +52,10 @@ public class Customer {
     // Pulls the numbers out of something like "order 2 teas and 1 coffee"
     private void sendOrder(String orderCommand) { throw new UnsupportedOperationException("removed"); }
 
+    // Asks the server where this customer's cups are
     private void checkOrderStatus() { throw new UnsupportedOperationException("removed"); }
 
+    // Wraps plain text in the JSON message format the server reads
     private String createJsonMessage(String messageContent) { throw new UnsupportedOperationException("removed"); }
 
     // Tells the server we are leaving, then closes everything

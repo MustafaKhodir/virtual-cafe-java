@@ -15,6 +15,7 @@ import java.io.PrintWriter;
 import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.LinkedList;
@@ -41,6 +42,10 @@ public class Barista {
     private static final int MAX_COFFEES_BREWING = 2;
     private static final long TEA_BREW_TIME = 30000;     // millis
     private static final long COFFEE_BREW_TIME = 45000;  // millis
+    private static final long MILLIS_PER_SECOND = 1000;
+    private static final String TEA = "tea";
+    private static final String COFFEE = "coffee";
+    private static final String UNKNOWN_COMMAND = "Unknown command, please try again.";
 
     private final List<ClientHandler> clients = new ArrayList<>();
     private final Queue<Order> waitingArea = new LinkedList<>();
@@ -58,6 +63,9 @@ public class Barista {
     // Prints the state of the cafe to the server terminal. Called after every
     // change so I can watch what is happening while customers come and go.
     private void logState() { throw new UnsupportedOperationException("removed"); }
+
+    // Total number of teas and coffees across a group of orders
+    private static int countCups(Collection<Order> orders) { throw new UnsupportedOperationException("removed"); }
 
     // Wraps a plain text message in the JSON the customer expects
     private String createJsonMessage(String messageContent) { throw new UnsupportedOperationException("removed"); }

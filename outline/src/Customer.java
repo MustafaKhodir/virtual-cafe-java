@@ -27,6 +27,12 @@ import java.util.regex.Pattern;
 // A second thread listens to the server the whole time, so the "order delivered"
 // message turns up on its own without you having to ask for it.
 public class Customer {
+    private static final String DEFAULT_HOST = "localhost";
+    private static final int DEFAULT_PORT = 8080;
+    private static final int CONNECT_TIMEOUT = 5000;   // millis
+    private static final Pattern TEA_PATTERN = Pattern.compile("(\\d+)\\s+tea");
+    private static final Pattern COFFEE_PATTERN = Pattern.compile("(\\d+)\\s+coffee");
+
     private Socket socket;
     private PrintWriter out;
     private BufferedReader in;
@@ -54,6 +60,9 @@ public class Customer {
 
     // Asks the server where this customer's cups are
     private void checkOrderStatus() { throw new UnsupportedOperationException("removed"); }
+
+    // Builds a request that only has a type, such as {"type":"status"}
+    private String createRequest(String type) { throw new UnsupportedOperationException("removed"); }
 
     // Wraps plain text in the JSON message format the server reads
     private String createJsonMessage(String messageContent) { throw new UnsupportedOperationException("removed"); }

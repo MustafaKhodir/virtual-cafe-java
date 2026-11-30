@@ -2,6 +2,7 @@
 // Function names, structure and comments are shown. The working logic is removed.
 // Copyright 2026 Mustafa Khodir. All rights reserved.
 
+// Helpers.BrewItem and Helpers.Order are small data classes in the private code.
 import Helpers.BrewItem;
 import Helpers.Order;
 import com.google.gson.Gson;

@@ -16,10 +16,10 @@ build/
 *.iml
 .vscode/
 
-# Gson is downloaded separately, see the README
+# Gson is downloaded separately
 *.jar
 
-# Videos stay out of the repo, they are linked from Google Drive
+# Raw videos stay out of the repo. The demo videos in media/ are added on purpose
 *.mov
 *.MOV
 *.mp4

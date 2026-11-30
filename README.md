@@ -15,7 +15,6 @@ A cafe simulation in Java where one Barista server takes drink orders from any n
 - If a customer leaves before their order is done, anything still waiting is dropped, and any cups already made for them go to the next customer who wants that drink. Cups nobody wants are discarded.
 - The server prints the state of the cafe to its terminal after every change: how many customers are in, how many are waiting on an order, and how many cups are in each area.
 
-
 ## My role
 
 Solo project. I designed the protocol, wrote the server and the client, and worked out the concurrency so the customer threads and the brewing threads could share the cafe state safely.
@@ -51,35 +50,9 @@ flowchart LR
 
 ### Two customers at once
 
-This is from a real run with two customers connected at the same time. Alice ordered a tea and a coffee, and a moment later Bob ordered two teas. The barista had one tea slot left, so Bob's second tea waited until Alice's tea was done. Server output, trimmed to the key lines:
+This is from a real run with two customers connected at the same time. Alice ordered a tea and a coffee, and a moment later Bob ordered two teas. The barista had one tea slot left, so Bob's second tea waited until Alice's tea was done. In the server log, Alice's order for 1 tea and 1 coffee arrives and both cups start brewing. Bob's order for 2 teas arrives next and one of his teas starts straight away, leaving 1 cup in the waiting area and 3 brewing (2 tea, 1 coffee). Alice's tea finishes after 30,000 ms and Bob's second tea starts. Alice's coffee finishes after 45,000 ms and her order is delivered.
 
-```text
-[Request from Alice] order
-Order for 1 tea and 1 coffee from Alice
-Started brewing a tea for Alice
-Started brewing a coffee for Alice
-[Request from Bob] order
-Order for 2 tea and 0 coffee from Bob
-Started brewing a tea for Bob
-  cups in waiting area: 1
-  cups in brewing area: 3 (2 tea, 1 coffee)
-Done brewing a tea for Alice, took 30000 millis
-Started brewing a tea for Bob
-Done brewing a coffee for Alice, took 45000 millis
-Delivered order to Alice
-```
-
-Alice's side of the same run:
-
-```text
-Order sent: 1 tea(s) and 1 coffee(s).
-Message from server: Order received for Alice (1 teas and 1 coffees)
-Message from server: Order status for Alice:
-- tea is brewing, about 26 seconds left.
-- coffee is brewing, about 41 seconds left.
-Order status: Order delivered to Alice (1 teas and 1 coffees)
-```
-
+On Alice's side of the same run, the client confirms the order, a status request shows the tea with about 26 seconds left and the coffee with about 41 seconds left, and then the server reports the order delivered.
 
 The full log from both customers and the server is in `media/two-customers-session.txt`.
 
@@ -98,7 +71,6 @@ Leaving is handled in the same lock. The customer's waiting cups are removed, th
 ### Next steps
 
 Next I would add customer authentication, write the server log to a JSON file, and handle SIGTERM so the server shuts down cleanly.
-
 
 ## Source code
 

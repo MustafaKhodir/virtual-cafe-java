@@ -78,9 +78,9 @@ The source code is private. Selected parts are available to employers for techni
 
 ## What's in this repo
 
-- `outline/` outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
-- `media/` the terminal image and the full log of a real two customer run.
-- `media/demo/` the demo recordings, GIFs to watch here and one MP4 with captions.
+- `outline/`: outline files for the main programs: function names, structure and comments only. The working logic is in the private repository.
+- `media/`: the terminal image and the full log of a real two customer run.
+- `media/demo/`: the demo recordings, a GIF to watch here and one MP4 with captions.
 
 ## Demo
 

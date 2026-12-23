@@ -1,6 +1,6 @@
 # Virtual Cafe: a Multi Client Java Server
 
-A cafe simulation in Java where one Barista server takes drink orders from any number of Customer clients at the same time. Customers connect over TCP, type orders in plain English, and get told when their drinks are ready. The barista can only brew two teas and two coffees at once, so orders queue up and get worked through in the order they arrived.
+A cafe simulation in Java where one Barista server takes drink orders from many Customer clients at the same time. Customers connect over TCP, type orders in plain English, and get told when their drinks are ready. The barista can only brew two teas and two coffees at once, so orders queue up and get worked through in the order they arrived.
 
 ![Two customers, Alice and Bob, ordering from the Barista server at the same time in a real run](media/two-customers-terminal.png)
 
